@@ -1,0 +1,53 @@
+scenario: los_nlos
+seed: 42
+
+room:
+  size_m: [4.0, 4.0, 3.0]
+  positioning_height_m: [0.0, 1.7]
+
+leds:
+  positions_m:
+    - [1.0, 2.0, 3.0]
+    - [3.0, 2.0, 3.0]
+  semi_angle_deg: 30.0
+  signal_amplitude_v: 10.0
+  frequencies_hz: [4000.0, 5000.0]
+
+receiver:
+  pd_azimuth_deg: [0.0, 135.0, 225.0]
+  radius_m: 0.15
+  arc_length_m: 0.05
+  pd_area_m2: 1.0e-4
+  filter_gain: 1.0
+  concentrator_refractive_index: 1.5
+  fov_deg: 90.0
+
+channel:
+  include_nlos: true
+  wall_reflectivity: 0.8
+  reflection_element_area_m2: 0.0225
+  sampling_frequency_hz: 15000.0
+  filter_type: butterworth_bandpass
+
+dataset:
+  train_grid_step_m: 0.18
+  test_grid_step_m: 0.24
+  validation_fraction: 0.0
+  augment_top_boundary_plane: true
+  top_band_random_points: 1000
+  top_band_min_height_m: 1.62
+  top_band_seed_offset: 1700
+  augmentation_backbones: ["gru"]
+
+training:
+  batch_size: 128
+  epochs: 950
+  log_interval: 25
+  lr_a: 0.01
+  lr_b: 700.0
+  lr_c: 0.02
+  device: auto
+  normalize_targets: false
+  normalize_target_backbones: ["gru", "cnn"]
+  clip_predictions_to_room: false
+  clip_prediction_backbones: ["gru", "cnn"]
